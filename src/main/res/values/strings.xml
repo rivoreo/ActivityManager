@@ -1,7 +1,6 @@
 <resources>
 	<string name="app_name">Activity Manager</string>
 	<string name="org_and_app_name">Rivoreo Activity Manager</string>
-	<string name="hello_world">Hello world!</string>
 	<string name="action_settings">Settings</string>
 	<string name="action_search">Search</string>
 	<string name="action_about">About</string>
@@ -22,7 +21,7 @@
 	<string name="authentication_failure">Authentication failure</string>
 	<string name="shell_terminated">Shell terminated with status %d</string>
 	<string name="title_activity_about">About</string>
-	<string name="copyright_text">Copyright 2015-2016 Rivoreo</string>
+	<string name="copyright_text">Copyright 2015-2025 Rivoreo</string>
 	<string name="license_text">This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License 2 or any later version.\nThis program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</string>
 	<string name="get_scheme_failed">Cannot get scheme data</string>
 	<string name="unknown_scheme">Unknown scheme</string>
@@ -34,5 +33,5 @@
 	<string name="launch_single_top">Single Top</string>
 	<string name="launch_single_task">Single Task</string>
 	<string name="launch_single_instance">Single Instance</string>
-	<string name="checkbox_data_uri">Data Uri: </string>
+	<string name="data_uri_checkbox">Data Uri</string>
 </resources>

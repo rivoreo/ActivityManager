@@ -1,9 +1,15 @@
 /*	Activity Manager for Android
-	Copyright 2015 libdll.so
+	Copyright 2015-2025 Rivoreo
 
-	This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.
+	This program is free software; you can redistribute it and/or modify
+	it under the terms of the GNU General Public License as published by
+	the Free Software Foundation; either version 2 of the License, or (at
+	your option) any later version.
 
-	This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+	This program is distributed in the hope that it will be useful, but
+	WITHOUT ANY WARRANTY; without even the implied warranty of
+	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+	General Public License for more details.
 */
 
 package org.libdll.so.am;
@@ -38,7 +44,7 @@ public class ActivityControlActivity extends Activity implements View.OnClickLis
 	private String package_name;
 	private ComponentName activity_component_name;
 
-	private CheckBox check_box_data_uri;
+	private CheckBox data_uri_checkbox;
 	private EditText edit_text_uri;
 
 	@Override
@@ -118,8 +124,8 @@ public class ActivityControlActivity extends Activity implements View.OnClickLis
 				break;
 		}
 
-		check_box_data_uri = (CheckBox)findViewById(R.id.check_box_data_uri);
-		check_box_data_uri.setOnClickListener(this);
+		data_uri_checkbox = (CheckBox)findViewById(R.id.data_uri_checkbox);
+		data_uri_checkbox.setOnClickListener(this);
 		edit_text_uri = (EditText)findViewById(R.id.edit_text_uri);
 	}
 
@@ -144,7 +150,7 @@ public class ActivityControlActivity extends Activity implements View.OnClickLis
 		Intent intent = new Intent();
 		//intent.setComponent(new ComponentName(package_name, activity_name));
 		intent.setComponent(activity_component_name);
-		if(check_box_data_uri.isChecked()) {
+		if(data_uri_checkbox.isChecked()) {
 			Uri uri = Uri.parse(edit_text_uri.getText().toString());
 			intent.setData(uri);
 		}
@@ -237,9 +243,8 @@ public class ActivityControlActivity extends Activity implements View.OnClickLis
 			shell.write_line("export CLASSPATH=/system/framework/am.jar");
 			//String command_line = String.format("app_process /system/bin com.android.commands.am.Am start %s/%s", package_name, activity_name);
 			StringBuilder command_line = new StringBuilder("app_process /system/bin com.android.commands.am.Am start ");
-			if(check_box_data_uri.isChecked()) command_line.append("-d '").append(edit_text_uri.getText().toString()).append("' ");
+			if(data_uri_checkbox.isChecked()) command_line.append("-d '").append(edit_text_uri.getText().toString()).append("' ");
 			command_line.append(package_name).append("/").append(activity_name);
-			//if(check_box_data_uri.isChecked()) command_line.append(" -d ").append(edit_text_uri.getText().toString());
 			shell.write_line(command_line.toString());
 		} catch(IOException e) {
 			e.printStackTrace();
@@ -248,7 +253,7 @@ public class ActivityControlActivity extends Activity implements View.OnClickLis
 	}
 
 	private void kill() {
-		ActivityManager system_am = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
+		ActivityManager system_am = (ActivityManager)getSystemService(Context.ACTIVITY_SERVICE);
 		List<ActivityManager.RunningTaskInfo> alltasks = system_am.getRunningTasks(Integer.MAX_VALUE);
 		Class<?> am_class;
 		Method removetask;
@@ -269,7 +274,7 @@ public class ActivityControlActivity extends Activity implements View.OnClickLis
 		}
 		PackageManager pm = getPackageManager();
 		for(ActivityManager.RunningTaskInfo task_info : alltasks) {
-			ActivityInfo activity_info = null;
+			ActivityInfo activity_info;
 			try {
 				activity_info = pm.getActivityInfo(task_info.topActivity, 0);
 			} catch(PackageManager.NameNotFoundException e) {
@@ -282,6 +287,9 @@ public class ActivityControlActivity extends Activity implements View.OnClickLis
 			//system_am.removeTask(id,0);
 			try {
 				removetask.invoke(system_am, Integer.valueOf(id), Integer.valueOf(0));
+			} catch(InvocationTargetException e) {
+				e.printStackTrace();
+				// TODO: fallback method here...
 			} catch(Exception e) {
 				e.printStackTrace();
 				(new AlertDialog.Builder(this)).setTitle(e.getClass().getName()).setMessage(e.getMessage()).show();
@@ -304,9 +312,8 @@ public class ActivityControlActivity extends Activity implements View.OnClickLis
 				//Toast.makeText(this, "Not implemented", Toast.LENGTH_SHORT).show();
 				kill();
 				break;
-			case R.id.check_box_data_uri:
-				//Log.i("check_box_data_uri", String.valueOf(check_box_data_uri.isChecked()));
-				edit_text_uri.setEnabled(check_box_data_uri.isChecked());
+			case R.id.data_uri_checkbox:
+				edit_text_uri.setEnabled(data_uri_checkbox.isChecked());
 				break;
 		}
 	}
