@@ -1,9 +1,15 @@
 /*	Activity Manager for Android
-	Copyright 2015 libdll.so
+	Copyright 2015-2025 Rivoreo
 
-	This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.
+	This program is free software; you can redistribute it and/or modify
+	it under the terms of the GNU General Public License as published by
+	the Free Software Foundation; either version 2 of the License, or (at
+	your option) any later version.
 
-	This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+	This program is distributed in the hope that it will be useful, but
+	WITHOUT ANY WARRANTY; without even the implied warranty of
+	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+	General Public License for more details.
 */
 
 package org.libdll.so.am;
@@ -21,9 +27,8 @@ import android.util.TypedValue;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.channels.Channels;
@@ -42,9 +47,9 @@ class DialogResultHandler extends Handler {
 public class RootShell {
 	private RootShell() throws IOException, InterruptedException {
 		process = Runtime.getRuntime().exec("su");
-		shell_stdin = new DataOutputStream(process.getOutputStream());
-		shell_stdout = new DataInputStream(process.getInputStream());
-		shell_stderr = new DataInputStream(process.getErrorStream());
+		shell_stdin = process.getOutputStream();
+		shell_stdout = process.getInputStream();
+		shell_stderr = process.getErrorStream();
 		for(int i=0; i<100; i++) try {
 			Thread.sleep(10);
 			Log.i("shell_stdout available", String.valueOf(shell_stdout.available()));
@@ -161,9 +166,10 @@ public class RootShell {
 				//throw new IOException("Authentication failure");
 				throw new InterruptedException();
 			}
-			shell_stdin.writeBytes(password);
+			shell_stdin.write(password.getBytes());
 			password = null;
 			shell_stdin.write('\n');
+			shell_stdin.flush();
 			System.gc();
 
 			for(int i = 0; i < 100; i++) try {
@@ -204,9 +210,9 @@ public class RootShell {
 
 	private static RootShell instance;
 	private Process process;
-	private DataOutputStream shell_stdin;
-	private DataInputStream shell_stdout;
-	private DataInputStream shell_stderr;
+	private OutputStream shell_stdin;
+	private InputStream shell_stdout;
+	private InputStream shell_stderr;
 	private static Context context;
 
 	private String password;
@@ -251,5 +257,6 @@ public class RootShell {
 		//shell_stdin.writeBytes(line);
 		shell_stdin.write(line.getBytes());	// Using default charset UTF-8
 		shell_stdin.write('\n');
+		shell_stdin.flush();
 	}
 }
