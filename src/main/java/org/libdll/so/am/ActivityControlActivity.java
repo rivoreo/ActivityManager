@@ -25,7 +25,6 @@ import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -88,10 +87,12 @@ public class ActivityControlActivity extends Activity implements View.OnClickLis
 		}
 		Button button_start = (Button)findViewById(R.id.button_start);
 		Button button_start_with_root = (Button)findViewById(R.id.button_start_with_root);
-		Button button_killall = (Button)findViewById(R.id.button_killall);
+		Button terminate_button = (Button)findViewById(R.id.terminate_button);
+		Button terminate_processes_button = (Button)findViewById(R.id.terminate_processes_button);
 		button_start.setOnClickListener(this);
 		button_start_with_root.setOnClickListener(this);
-		button_killall.setOnClickListener(this);
+		terminate_button.setOnClickListener(this);
+		terminate_processes_button.setOnClickListener(this);
 
 		ActivityInfo info;
 		try {
@@ -252,21 +253,12 @@ public class ActivityControlActivity extends Activity implements View.OnClickLis
 		}
 	}
 
-	private void kill() {
+	private void terminate() {
 		ActivityManager system_am = (ActivityManager)getSystemService(Context.ACTIVITY_SERVICE);
 		List<ActivityManager.RunningTaskInfo> alltasks = system_am.getRunningTasks(Integer.MAX_VALUE);
-		Class<?> am_class;
-		Method removetask;
+		Method removetask_method;
 		try {
-			am_class = Class.forName("android.app.ActivityManager");
-		} catch(ClassNotFoundException e) {
-			e.printStackTrace();
-			(new AlertDialog.Builder(this)).setTitle(e.getClass().getName()).setMessage(e.getMessage()).show();
-			return;
-		}
-		try {
-			//removetask = am_class.getMethod("removeTask", new Class[] { Integer.class, Integer.class });
-			removetask = am_class.getMethod("removeTask", new Class[] { int.class, int.class });
+			removetask_method = ActivityManager.class.getDeclaredMethod("removeTask", new Class[] { int.class, int.class });
 		} catch(NoSuchMethodException e) {
 			e.printStackTrace();
 			(new AlertDialog.Builder(this)).setTitle(e.getClass().getName()).setMessage(e.getMessage()).show();
@@ -286,15 +278,63 @@ public class ActivityControlActivity extends Activity implements View.OnClickLis
 			int id = task_info.id;
 			//system_am.removeTask(id,0);
 			try {
-				removetask.invoke(system_am, Integer.valueOf(id), Integer.valueOf(0));
-			} catch(InvocationTargetException e) {
-				e.printStackTrace();
-				// TODO: fallback method here...
+				try {
+					removetask_method.invoke(system_am, Integer.valueOf(id), Integer.valueOf(0));
+				} catch(InvocationTargetException e) {
+					Throwable cause = e.getCause();
+					throw cause instanceof Exception ? (Exception)cause : e;
+				}
 			} catch(Exception e) {
 				e.printStackTrace();
 				(new AlertDialog.Builder(this)).setTitle(e.getClass().getName()).setMessage(e.getMessage()).show();
 				return;
 			}
+		}
+	}
+
+	private void terminate_processes() {
+		try {
+			RootShell shell = RootShell.get_instance(this);
+			if(shell == null) return;
+			ActivityManager system_am = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
+			List<ActivityManager.RunningTaskInfo> task_info_list = system_am.getRunningTasks(Integer.MAX_VALUE);
+			List<ActivityManager.RunningAppProcessInfo> proc_info_list = system_am.getRunningAppProcesses();
+			if(proc_info_list == null) {
+				(new AlertDialog.Builder(this)).setMessage(R.string.no_running_processes);
+				return;
+			}
+			PackageManager pm = getPackageManager();
+			int signal_sent_count = 0;
+			for(ActivityManager.RunningTaskInfo task_info : task_info_list) {
+				ActivityInfo activity_info;
+				try {
+					activity_info = pm.getActivityInfo(task_info.topActivity, 0);
+				} catch(PackageManager.NameNotFoundException e) {
+					e.printStackTrace();
+					continue;
+				}
+				if(!activity_info.name.equals(activity_name)) continue;
+				for(ActivityManager.RunningAppProcessInfo info : proc_info_list) {
+					//Log.d("terminate_processes", String.format("name \"%s\", pid %d, uid %d", info.processName, info.pid, info.uid));
+					for(String pkg : info.pkgList) {
+						//Log.d("terminate_processes", pkg);
+						if(pkg.equals(task_info.topActivity.getPackageName())) {
+							shell.write_line("kill " + String.valueOf(info.pid));
+							signal_sent_count++;
+							break;
+						}
+					}
+				}
+			}
+			Toast.makeText(
+				this,
+				signal_sent_count == 0 ?
+					getText(R.string.process_not_found) : String.format(getText(R.string.signal_sent_to_processes).toString(), signal_sent_count),
+				Toast.LENGTH_SHORT
+			).show();
+		} catch(IOException e) {
+			e.printStackTrace();
+			(new AlertDialog.Builder(this)).setTitle(R.string.terminate_processes_failed).setMessage(e.getMessage()).show();
 		}
 	}
 
@@ -308,9 +348,11 @@ public class ActivityControlActivity extends Activity implements View.OnClickLis
 			case R.id.button_start_with_root:
 				start_activity_from_app_process();
 				break;
-			case R.id.button_killall:
-				//Toast.makeText(this, "Not implemented", Toast.LENGTH_SHORT).show();
-				kill();
+			case R.id.terminate_button:
+				terminate();
+				break;
+			case R.id.terminate_processes_button:
+				terminate_processes();
 				break;
 			case R.id.data_uri_checkbox:
 				edit_text_uri.setEnabled(data_uri_checkbox.isChecked());

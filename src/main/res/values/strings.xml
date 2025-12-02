@@ -34,4 +34,10 @@
 	<string name="launch_single_task">Single Task</string>
 	<string name="launch_single_instance">Single Instance</string>
 	<string name="data_uri_checkbox">Data Uri</string>
+	<string name="terminate_button">Terminate</string>
+	<string name="terminate_processes_button">Terminate processes</string>
+	<string name="no_running_processes">Failed to find any running process</string>
+	<string name="terminate_processes_failed">Failed to terminate processes</string>
+	<string name="process_not_found">Didn\'t found any process</string>
+	<string name="signal_sent_to_processes">Sent SIGTERM to %d process(es)</string>
 </resources>
