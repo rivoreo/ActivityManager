@@ -108,16 +108,16 @@ public class ActivityControlActivity extends Activity implements View.OnClickLis
 		TextView text_launch_mode_value = (TextView)findViewById(R.id.text_launch_mode_value);
 		switch(info.launchMode) {
 			case ActivityInfo.LAUNCH_MULTIPLE:
-				text_launch_mode_value.setText(R.string.launch_multiple);
+				text_launch_mode_value.setText(R.string.multiple);
 				break;
 			case ActivityInfo.LAUNCH_SINGLE_TOP:
-				text_launch_mode_value.setText(R.string.launch_single_top);
+				text_launch_mode_value.setText(R.string.single_top);
 				break;
 			case ActivityInfo.LAUNCH_SINGLE_TASK:
-				text_launch_mode_value.setText(R.string.launch_single_task);
+				text_launch_mode_value.setText(R.string.single_task);
 				break;
 			case ActivityInfo.LAUNCH_SINGLE_INSTANCE:
-				text_launch_mode_value.setText(R.string.launch_single_instance);
+				text_launch_mode_value.setText(R.string.single_instance);
 				break;
 		}
 

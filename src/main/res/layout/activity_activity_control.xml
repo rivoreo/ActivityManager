@@ -27,14 +27,14 @@
 	<Button
 	  android:layout_width="wrap_content"
 	  android:layout_height="wrap_content"
-	  android:text="@string/terminate_button"
+	  android:text="@string/terminate"
 	  android:id="@+id/terminate_button"
 	  android:layout_below="@+id/button_start" />
 
 	<Button
 	  android:layout_width="wrap_content"
 	  android:layout_height="wrap_content"
-	  android:text="@string/terminate_processes_button"
+	  android:text="@string/terminate_processes"
 	  android:id="@+id/terminate_processes_button"
 	  android:layout_below="@+id/button_start"
 	  android:layout_toRightOf="@+id/terminate_button" />
@@ -101,7 +101,7 @@
 	<CheckBox
 	  android:layout_width="wrap_content"
 	  android:layout_height="wrap_content"
-	  android:text="@string/data_uri_checkbox"
+	  android:text="@string/data_uri"
 	  android:id="@+id/data_uri_checkbox"
 	  android:layout_alignTop="@+id/edit_text_uri"
 	  android:layout_alignBottom="@+id/edit_text_uri" />
