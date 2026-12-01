@@ -25,8 +25,6 @@ import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -124,23 +122,6 @@ public class ActivityControlActivity extends Activity implements View.OnClickLis
 		data_uri_checkbox = (CheckBox)findViewById(R.id.data_uri_checkbox);
 		data_uri_checkbox.setOnClickListener(this);
 		edit_text_uri = (EditText)findViewById(R.id.edit_text_uri);
-	}
-
-
-	@Override
-	public boolean onCreateOptionsMenu(Menu menu) {
-		// Inflate the menu; this adds items to the action bar if it is present.
-		getMenuInflater().inflate(R.menu.menu_activity_control, menu);
-		return true;
-	}
-
-	@Override
-	public boolean onOptionsItemSelected(MenuItem item) {
-		// Handle action bar item clicks here. The action bar will
-		// automatically handle clicks on the Home/Up button, so long
-		// as you specify a parent activity in AndroidManifest.xml.
-
-		return super.onOptionsItemSelected(item);
 	}
 
 	private void start_activity() {
