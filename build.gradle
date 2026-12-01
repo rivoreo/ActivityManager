@@ -4,7 +4,7 @@ android {
 	compileSdkVersion 15
 	buildToolsVersion "21.1.2"
 	defaultConfig {
-		applicationId "org.libdll.so.am"
+		applicationId "rivoreo.android.am"
 		minSdkVersion 14
 		targetSdkVersion 15
 		versionCode 1

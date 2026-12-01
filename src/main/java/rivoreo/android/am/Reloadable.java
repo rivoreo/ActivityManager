@@ -12,7 +12,7 @@
         General Public License for more details.
 */
 
-package org.libdll.so.am;
+package rivoreo.android.am;
 
 public interface Reloadable {
 	public void reload();
