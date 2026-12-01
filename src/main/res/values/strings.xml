@@ -12,8 +12,6 @@
 	<string name="get_package_name_failed">Cannot get the package name</string>
 	<string name="get_component_name_failed">Cannot get the component name</string>
 	<string name="run_as_root">Run as root</string>
-	<string name="ok">OK</string>
-	<string name="cancel">Cancel</string>
 	<string name="password_for_root">Password for root:</string>
 	<string name="authentication_failure">Authentication failure</string>
 	<string name="shell_terminated">Shell terminated with status %d</string>

@@ -121,8 +121,8 @@ public class RootShell {
 					handler.sendEmptyMessage(0);
 				}
 			};
-			dialog_builder.setPositiveButton(R.string.ok, on_ok_click_listener);
-			dialog_builder.setNegativeButton(R.string.cancel, on_cancel_click_listener);
+			dialog_builder.setPositiveButton(android.R.string.ok, on_ok_click_listener);
+			dialog_builder.setNegativeButton(android.R.string.cancel, on_cancel_click_listener);
 			dialog_builder.setOnCancelListener(on_cancel_listener);
 			dialog_builder.create().show();
 			try {
