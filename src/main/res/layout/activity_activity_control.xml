@@ -13,9 +13,7 @@
 	  android:layout_height="wrap_content"
 	  android:text="Start"
 	  android:id="@+id/button_start"
-	  android:layout_alignTop="@+id/button_start_with_root"
-	  android:layout_alignParentLeft="true"
-	  android:layout_alignParentStart="true"/>
+	  android:layout_alignTop="@+id/button_start_with_root" />
 
 	<Button
 	  android:layout_width="wrap_content"
@@ -24,17 +22,14 @@
 	  android:id="@+id/button_start_with_root"
 	  android:layout_below="@+id/edit_text_uri"
 	  android:layout_toRightOf="@+id/button_start"
-	  android:layout_toEndOf="@+id/button_start"
-	  android:layout_marginTop="10dp"/>
+	  android:layout_marginTop="10dp" />
 
 	<Button
 	  android:layout_width="wrap_content"
 	  android:layout_height="wrap_content"
 	  android:text="@string/terminate_button"
 	  android:id="@+id/terminate_button"
-	  android:layout_below="@+id/button_start"
-	  android:layout_alignParentLeft="true"
-	  android:layout_alignParentStart="true"/>
+	  android:layout_below="@+id/button_start" />
 
 	<Button
 	  android:layout_width="wrap_content"
@@ -42,8 +37,7 @@
 	  android:text="@string/terminate_processes_button"
 	  android:id="@+id/terminate_processes_button"
 	  android:layout_below="@+id/button_start"
-	  android:layout_toRightOf="@+id/terminate_button"
-	  android:layout_toEndOf="@+id/terminate_button"/>
+	  android:layout_toRightOf="@+id/terminate_button" />
 
 	<TextView
 	  android:layout_width="wrap_content"
@@ -52,16 +46,13 @@
 	  android:id="@+id/text_label_label"
 	  android:textStyle="bold"
 	  android:layout_below="@+id/terminate_button"
-	  android:layout_alignParentLeft="true"
-	  android:layout_alignParentStart="true"
-	  android:layout_marginTop="20dp"/>
+	  android:layout_marginTop="20dp" />
 
 	<TextView
 	  android:layout_width="wrap_content"
 	  android:layout_height="wrap_content"
 	  android:text="(none)"
 	  android:id="@+id/text_label_value"
-	  android:layout_alignParentStart="true"
 	  android:layout_below="@+id/text_label_label"
 	  android:layout_alignParentLeft="true"/>
 
@@ -71,19 +62,15 @@
 	  android:text="Permission"
 	  android:id="@+id/text_permission_label"
 	  android:layout_below="@+id/text_label_value"
-	  android:layout_alignParentLeft="true"
-	  android:layout_alignParentStart="true"
 	  android:layout_marginTop="10dp"
-	  android:textStyle="bold"/>
+	  android:textStyle="bold" />
 
 	<TextView
 	  android:layout_width="wrap_content"
 	  android:layout_height="wrap_content"
 	  android:text="(none)"
 	  android:id="@+id/text_permission_value"
-	  android:layout_below="@+id/text_permission_label"
-	  android:layout_alignParentLeft="true"
-	  android:layout_alignParentStart="true"/>
+	  android:layout_below="@+id/text_permission_label" />
 
 	<TextView
 	  android:layout_width="wrap_content"
@@ -92,30 +79,24 @@
 	  android:id="@+id/text_launch_mode_label"
 	  android:textStyle="bold"
 	  android:layout_below="@+id/text_permission_value"
-	  android:layout_alignParentLeft="true"
-	  android:layout_alignParentStart="true"
-	  android:layout_marginTop="10dp"/>
+ 	  android:layout_marginTop="10dp" />
 
 	<TextView
 	  android:layout_width="wrap_content"
 	  android:layout_height="wrap_content"
 	  android:text="unknown"
 	  android:id="@+id/text_launch_mode_value"
-	  android:layout_alignParentStart="true"
-	  android:layout_below="@+id/text_launch_mode_label"
-	  android:layout_alignParentLeft="true"/>
+ 	  android:layout_below="@+id/text_launch_mode_label"
+	  android:layout_alignParentLeft="true" />
 
 	<EditText
-	  android:layout_width="wrap_content"
+	  android:layout_width="match_parent"
 	  android:layout_height="wrap_content"
 	  android:id="@+id/edit_text_uri"
-	  android:layout_alignParentTop="true"
-	  android:layout_alignParentRight="true"
-	  android:layout_alignParentEnd="true"
 	  android:layout_toRightOf="@+id/data_uri_checkbox"
-	  android:layout_toEndOf="@+id/data_uri_checkbox"
 	  android:enabled="false"
-	  android:layout_marginLeft="4dp"/>
+	  android:layout_marginLeft="4dp"
+	  android:inputType="textUri" />
 
 	<CheckBox
 	  android:layout_width="wrap_content"
@@ -123,8 +104,6 @@
 	  android:text="@string/data_uri_checkbox"
 	  android:id="@+id/data_uri_checkbox"
 	  android:layout_alignTop="@+id/edit_text_uri"
-	  android:layout_alignParentLeft="true"
-	  android:layout_alignParentStart="true"
-	  android:layout_alignBottom="@+id/edit_text_uri"/>
+	  android:layout_alignBottom="@+id/edit_text_uri" />
 
 </RelativeLayout>
