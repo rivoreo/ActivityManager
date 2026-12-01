@@ -13,12 +13,11 @@ android {
 	buildTypes {
 		release {
 			minifyEnabled false
-			proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
 		}
 	}
 	productFlavors {}
-}
-
-dependencies {
-	compile fileTree(dir: 'libs', include: ['*.jar'])
+	sourceSets.main.resources {
+		srcDir "."
+		include "COPYING"
+	}
 }
