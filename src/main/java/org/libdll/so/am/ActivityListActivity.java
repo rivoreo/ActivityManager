@@ -1,9 +1,15 @@
 /*	Activity Manager for Android
-	Copyright 2015 libdll.so
+	Copyright 2015-2026 Rivoreo
 
-	This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.
+        This program is free software; you can redistribute it and/or modify
+        it under the terms of the GNU General Public License as published by
+        the Free Software Foundation; either version 2 of the License, or (at
+        your option) any later version.
 
-	This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+        This program is distributed in the hope that it will be useful, but
+        WITHOUT ANY WARRANTY; without even the implied warranty of
+        MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+        General Public License for more details.
 */
 
 package org.libdll.so.am;
@@ -17,16 +23,12 @@ import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
-//import android.support.v7.app.ActionBarActivity;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.ListView;
 import android.widget.Toast;
-
 import java.util.ArrayList;
 import java.util.List;
-
 
 public class ActivityListActivity extends ListActivity {
 	//private String package_name = null;
@@ -94,11 +96,11 @@ public class ActivityListActivity extends ListActivity {
 		setTitle(R.string.title_searching);
 		PackageManager pm = getPackageManager();
 		List<PackageInfo> package_list = pm.getInstalledPackages(PackageManager.GET_ACTIVITIES);
-		ArrayList<ActivityInfo> result_list = new ArrayList<>();
+		ArrayList<ActivityInfo> result_list = new ArrayList<ActivityInfo>();
 		for(PackageInfo pkg_info : package_list) {
 			if(pkg_info.activities == null) continue;
 			for(ActivityInfo info : pkg_info.activities) {
-				Log.d("activity", info.name);
+				//Log.d("activity", info.name);
 				if(info.name.contains(query)) result_list.add(info);
 			}
 		}

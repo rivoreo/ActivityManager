@@ -1,9 +1,15 @@
 /*	Activity Manager for Android
-	Copyright 2015 libdll.so
+	Copyright 2015-2026 Rivoreo
 
-	This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.
+        This program is free software; you can redistribute it and/or modify
+        it under the terms of the GNU General Public License as published by
+        the Free Software Foundation; either version 2 of the License, or (at
+        your option) any later version.
 
-	This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+        This program is distributed in the hope that it will be useful, but
+        WITHOUT ANY WARRANTY; without even the implied warranty of
+        MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+        General Public License for more details.
 */
 
 package org.libdll.so.am;
@@ -14,7 +20,6 @@ import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.net.Uri;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,13 +27,11 @@ import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.TextView;
-
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-
-public class PackageListActivity extends ListActivity {
+public class PackageListActivity extends ListActivity implements Reloadable {
 	//private List<PackageInfo> package_list_info_list = new ArrayList<>();
 
 	private final static Comparator<PackageInfo> package_name_comparator = new Comparator<PackageInfo>() {
@@ -59,7 +62,7 @@ public class PackageListActivity extends ListActivity {
 
 		public PackageListAdapter(Context context) {
 			//super(context, R.layout.package_list_item);
-			Log.i("method", "PackageListActivity.PackageListAdapter::<init>(Context)");
+			//Log.i("method", "PackageListActivity.PackageListAdapter::<init>(Context)");
 			this.context = context;
 			package_list = context.getPackageManager().getInstalledPackages(0);
 			Collections.sort(package_list, package_name_comparator);
@@ -118,7 +121,7 @@ public class PackageListActivity extends ListActivity {
 	private PackageListAdapter adapter;
 
 	private void load_packages() {
-		Log.i("method", "PackageListActivity::load_packages()");
+		//Log.i("method", "PackageListActivity::load_packages()");
 		adapter = new PackageListAdapter(this);
 		setListAdapter(adapter);
 	}
@@ -182,4 +185,8 @@ public class PackageListActivity extends ListActivity {
 		return true;
 	}
 */
+
+	public void reload() {
+		load_packages();
+	}
 }

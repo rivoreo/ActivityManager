@@ -1,12 +1,12 @@
 apply plugin: 'com.android.application'
 
 android {
-	compileSdkVersion 21
+	compileSdkVersion 15
 	buildToolsVersion "21.1.2"
 	defaultConfig {
 		applicationId "org.libdll.so.am"
-		minSdkVersion 15
-		targetSdkVersion 17
+		minSdkVersion 14
+		targetSdkVersion 15
 		versionCode 1
 		versionName "1.0"
 	}

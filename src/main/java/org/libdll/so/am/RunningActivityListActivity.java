@@ -1,9 +1,15 @@
 /*	Activity Manager for Android
-	Copyright 2015 libdll.so
+	Copyright 2015-2026 Rivoreo
 
-	This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.
+        This program is free software; you can redistribute it and/or modify
+        it under the terms of the GNU General Public License as published by
+        the Free Software Foundation; either version 2 of the License, or (at
+        your option) any later version.
 
-	This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+        This program is distributed in the hope that it will be useful, but
+        WITHOUT ANY WARRANTY; without even the implied warranty of
+        MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+        General Public License for more details.
 */
 
 package org.libdll.so.am;
@@ -16,15 +22,13 @@ import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.ListView;
 import android.widget.Toast;
-
 import java.util.ArrayList;
 import java.util.List;
 
-public class RunningActivityListActivity extends ListActivity {
+public class RunningActivityListActivity extends ListActivity implements Reloadable {
 	android.app.ActivityManager system_am;
 	boolean is_search;
 
@@ -38,7 +42,7 @@ public class RunningActivityListActivity extends ListActivity {
 		for(int i=0; i<activities.length; i++) try {
 			activities[i] = pm.getActivityInfo(alltasks.get(i).topActivity, 0);
 			ActivityManager.RunningTaskInfo info = alltasks.get(i);
-			Log.i(info.topActivity.getPackageName(), String.valueOf(info.numRunning));
+			//Log.i(info.topActivity.getPackageName(), String.valueOf(info.numRunning));
 		} catch(PackageManager.NameNotFoundException e) {
 			e.printStackTrace();
 			return;
@@ -51,7 +55,7 @@ public class RunningActivityListActivity extends ListActivity {
 		setTitle(R.string.title_searching);
 		PackageManager pm = getPackageManager();
 		List<ActivityManager.RunningTaskInfo> alltasks = system_am.getRunningTasks(Integer.MAX_VALUE);
-		ArrayList<ActivityInfo> result_list = new ArrayList<>();
+		ArrayList<ActivityInfo> result_list = new ArrayList<ActivityInfo>();
 		for(ActivityManager.RunningTaskInfo task_info : alltasks) try {
 			ActivityInfo activity_info = pm.getActivityInfo(task_info.topActivity, 0);
 			if(activity_info.name.contains(query)) result_list.add(activity_info);
@@ -129,4 +133,8 @@ public class RunningActivityListActivity extends ListActivity {
 		return super.onOptionsItemSelected(item);
 	}
 */
+
+	public void reload() {
+		if(!is_search) load_running_activities();
+	}
 }

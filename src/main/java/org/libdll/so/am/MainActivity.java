@@ -1,18 +1,21 @@
 /*	Activity Manager for Android
-	Copyright 2015 libdll.so
+	Copyright 2015-2026 Rivoreo
 
-	This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.
+        This program is free software; you can redistribute it and/or modify
+        it under the terms of the GNU General Public License as published by
+        the Free Software Foundation; either version 2 of the License, or (at
+        your option) any later version.
 
-	This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+        This program is distributed in the hope that it will be useful, but
+        WITHOUT ANY WARRANTY; without even the implied warranty of
+        MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+        General Public License for more details.
 */
 
 package org.libdll.so.am;
 
 import android.app.TabActivity;
 import android.content.Intent;
-//import android.support.v4.app.FragmentActivity;
-//import android.support.v4.app.FragmentTabHost;
-//import android.support.v7.app.ActionBarActivity;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
@@ -60,7 +63,8 @@ public class MainActivity extends TabActivity implements SearchView.OnQueryTextL
 			case R.id.action_about:
 				show_about();
 				return true;
-			case R.id.action_settings:
+			case R.id.reload_action:
+				((Reloadable)getLocalActivityManager().getCurrentActivity()).reload();
 				return true;
 		}
 
@@ -95,5 +99,4 @@ public class MainActivity extends TabActivity implements SearchView.OnQueryTextL
 	public boolean onQueryTextChange(String new_text) {
 		return false;
 	}
-
 }
