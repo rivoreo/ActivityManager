@@ -5,7 +5,7 @@
 
 	<item
 	   android:id="@+id/action_search"
-	   android:title="@string/action_search"
+	   android:title="@string/search"
 	   android:icon="@android:drawable/ic_menu_search"
 	   android:showAsAction="ifRoom"
 	   android:actionViewClass="android.widget.SearchView" />
@@ -21,6 +21,6 @@
 	   android:showAsAction="never" />-->
 	<item
 	   android:id="@+id/action_about"
-	   android:title="@string/action_about"
+	   android:title="@string/about"
 	   android:showAsAction="never" />
 </menu>

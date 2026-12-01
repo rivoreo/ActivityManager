@@ -50,7 +50,7 @@ public class RunningActivityListActivity extends ListActivity implements Reloada
 	}
 
 	private void search_running_activities(String query) {
-		setTitle(R.string.title_searching);
+		setTitle(R.string.searching);
 		PackageManager pm = getPackageManager();
 		List<ActivityManager.RunningTaskInfo> alltasks = system_am.getRunningTasks(Integer.MAX_VALUE);
 		ArrayList<ActivityInfo> result_list = new ArrayList<ActivityInfo>();
@@ -62,7 +62,7 @@ public class RunningActivityListActivity extends ListActivity implements Reloada
 			e.printStackTrace();
 		}
 		ActivityInfo[] activities = new ActivityInfo[result_list.size()];
-		setTitle(String.format(getString(R.string.title_search_result), query));
+		setTitle(String.format(getString(R.string.search_result_title), query));
 		if(activities.length == 0) {
 			Toast.makeText(this, String.format(getString(R.string.search_not_match), query), Toast.LENGTH_LONG).show();
 			return;

@@ -87,7 +87,7 @@ public class RootShell {
 			layout.addView(password_entry);
 			//if(context == null) throw new RuntimeException("context ???");
 			AlertDialog.Builder dialog_builder = new AlertDialog.Builder(context);
-			dialog_builder.setTitle(R.string.title_run_as_root);
+			dialog_builder.setTitle(R.string.run_as_root);
 			dialog_builder.setView(layout);
 			DialogInterface.OnClickListener on_ok_click_listener = new DialogInterface.OnClickListener() {
 				@Override
@@ -121,8 +121,8 @@ public class RootShell {
 					handler.sendEmptyMessage(0);
 				}
 			};
-			dialog_builder.setPositiveButton(R.string.action_ok, on_ok_click_listener);
-			dialog_builder.setNegativeButton(R.string.action_cancel, on_cancel_click_listener);
+			dialog_builder.setPositiveButton(R.string.ok, on_ok_click_listener);
+			dialog_builder.setNegativeButton(R.string.cancel, on_cancel_click_listener);
 			dialog_builder.setOnCancelListener(on_cancel_listener);
 			dialog_builder.create().show();
 			try {

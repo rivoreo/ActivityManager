@@ -154,7 +154,7 @@ public class ActivityControlActivity extends Activity implements View.OnClickLis
 		try {
 			startActivity(intent);
 		} catch(RuntimeException e) {
-			(new AlertDialog.Builder(this)).setTitle(R.string.title_activity_start_failed).setMessage(e.getMessage()).show();
+			(new AlertDialog.Builder(this)).setTitle(R.string.activity_start_failed).setMessage(e.getMessage()).show();
 		}
 	}
 
@@ -172,7 +172,7 @@ public class ActivityControlActivity extends Activity implements View.OnClickLis
 			shell.write_line(command_line.toString());
 		} catch(IOException e) {
 			e.printStackTrace();
-			(new AlertDialog.Builder(this)).setTitle(R.string.title_activity_start_failed).setMessage(e.getMessage()).show();
+			(new AlertDialog.Builder(this)).setTitle(R.string.activity_start_failed).setMessage(e.getMessage()).show();
 		}
 	}
 

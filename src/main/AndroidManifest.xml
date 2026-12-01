@@ -1,42 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.libdll.so.am" >
+
+<!--	Activity Manager for Android
+	Copyright 2015-2026 Rivoreo
+
+        This program is free software; you can redistribute it and/or modify
+        it under the terms of the GNU General Public License as published by
+        the Free Software Foundation; either version 2 of the License, or (at
+        your option) any later version.
+
+        This program is distributed in the hope that it will be useful, but
+        WITHOUT ANY WARRANTY; without even the implied warranty of
+        MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+        General Public License for more details.
+-->
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.libdll.so.am" >
 
 	<uses-permission android:name="android.permission.GET_TASKS" />
 	<uses-permission android:name="android.permission.REMOVE_TASKS" />
-
 	<application
-	  android:allowBackup="true"
-	  android:icon="@drawable/def_app_icon"
-	  android:label="@string/app_name" >
-	<activity
-	    android:name=".MainActivity"
-	    android:label="@string/app_name" >
-		<intent-filter>
-			<action android:name="android.intent.action.MAIN" />
-			<category android:name="android.intent.category.LAUNCHER" />
-		</intent-filter>
-	</activity>
-	<activity
-	    android:name=".PackageListActivity"
-	    android:label="@string/title_activity_package_list" >
-	</activity>
-	<activity
-	    android:name=".RunningActivityListActivity"
-	    android:label="@string/title_activity_running_activity_list" >
-	</activity>
-	<activity
-	    android:name=".ActivityListActivity"
-	    android:label="@string/title_activity_activity_list" >
-	</activity>
-	<activity
-	    android:name=".ActivityControlActivity"
-	    android:label="@string/title_activity_activity_control" >
-	</activity>
-	<activity
-	    android:name=".AboutActivity"
-	    android:label="@string/title_activity_about"
-	    android:theme="@android:style/Theme.DeviceDefault.Dialog">
-	</activity>
+	   android:allowBackup="true"
+	   android:icon="@drawable/def_app_icon"
+	   android:label="@string/app_name"
+	>
+		<activity
+		   android:name=".MainActivity"
+		   android:label="@string/app_name"
+		>
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity>
+		<activity
+		   android:name=".PackageListActivity"
+		>
+		</activity>
+		<activity
+		   android:name=".RunningActivityListActivity"
+		>
+		</activity>
+		<activity
+		   android:name=".ActivityListActivity"
+		>
+		</activity>
+		<activity
+		   android:name=".ActivityControlActivity"
+		   android:label="@string/activity_control_activity_title"
+		>
+		</activity>
+		<activity
+		   android:name=".AboutActivity"
+		   android:theme="@android:style/Theme.DeviceDefault.Dialog"
+		>
+		</activity>
 	</application>
 </manifest>

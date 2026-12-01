@@ -93,7 +93,7 @@ public class ActivityListActivity extends ListActivity {
 	}
 
 	private void search_all_activities(String query) {
-		setTitle(R.string.title_searching);
+		setTitle(R.string.searching);
 		PackageManager pm = getPackageManager();
 		List<PackageInfo> package_list = pm.getInstalledPackages(PackageManager.GET_ACTIVITIES);
 		ArrayList<ActivityInfo> result_list = new ArrayList<ActivityInfo>();
@@ -105,7 +105,7 @@ public class ActivityListActivity extends ListActivity {
 			}
 		}
 		ActivityInfo[] activities = new ActivityInfo[result_list.size()];
-		setTitle(String.format(getString(R.string.title_search_result), query));
+		setTitle(String.format(getString(R.string.search_result_title), query));
 		if(activities.length == 0) {
 			Toast.makeText(this, String.format(getString(R.string.search_not_match), query), Toast.LENGTH_LONG).show();
 			return;
