@@ -33,12 +33,10 @@ public class RunningActivityListActivity extends ListActivity implements Reloada
 	boolean is_search;
 
 	private void load_running_activities() {
-		//Log.d("method", "load_running_activities()");
 		//ActivityManager am = (ActivityManager)getSystemService(Context.ACTIVITY_SERVICE);
 		PackageManager pm = getPackageManager();
 		List<ActivityManager.RunningTaskInfo> alltasks = system_am.getRunningTasks(Integer.MAX_VALUE);
 		ActivityInfo[] activities = new ActivityInfo[alltasks.size()];
-		//for(ActivityManager.RunningTaskInfo info : alltasks)
 		for(int i=0; i<activities.length; i++) try {
 			activities[i] = pm.getActivityInfo(alltasks.get(i).topActivity, 0);
 			ActivityManager.RunningTaskInfo info = alltasks.get(i);
@@ -108,31 +106,6 @@ public class RunningActivityListActivity extends ListActivity implements Reloada
 		intent.setData(uri);
 		startActivity(intent);
 	}
-
-	/*
-	@Override
-	public boolean onCreateOptionsMenu(Menu menu) {
-		// Inflate the menu; this adds items to the action bar if it is present.
-		getMenuInflater().inflate(R.menu.menu_running_activity_list, menu);
-		return true;
-	}
-
-	@Override
-	public boolean onOptionsItemSelected(MenuItem item) {
-		// Handle action bar item clicks here. The action bar will
-		// automatically handle clicks on the Home/Up button, so long
-		// as you specify a parent activity in AndroidManifest.xml.
-		int id = item.getItemId();
-
-		//noinspection SimplifiableIfStatement
-		switch(id) {
-			case R.id.action_reload:
-				return true;
-		}
-
-		return super.onOptionsItemSelected(item);
-	}
-*/
 
 	public void reload() {
 		if(!is_search) load_running_activities();

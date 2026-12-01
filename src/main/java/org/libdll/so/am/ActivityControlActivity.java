@@ -1,5 +1,5 @@
 /*	Activity Manager for Android
-	Copyright 2015-2025 Rivoreo
+	Copyright 2015-2026 Rivoreo
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -59,12 +59,8 @@ public class ActivityControlActivity extends Activity implements View.OnClickLis
 			finish();
 			return;
 		}
-		//activity_name = getIntent().getData().getPath();
-		//Log.i(uri.getPath(), uri.getPath());
 		int slash_index = path.lastIndexOf('/');
-		//Log.d("slash_index", String.valueOf(slash_index));
 		if(slash_index <= 0) {
-			//Log.d("slash_index", "abort");
 			Toast.makeText(this, String.format("%s\n%s", getString(R.string.get_component_name_failed), getString(R.string.unexpected_data_in_activity)), Toast.LENGTH_SHORT).show();
 			finish();
 			return;
@@ -163,80 +159,7 @@ public class ActivityControlActivity extends Activity implements View.OnClickLis
 	}
 
 	private void start_activity_from_app_process() {
-		//Runtime runtime = Runtime.getRuntime();
 		try {
-			/*
-			String[] args = new String[] {
-				"app_process",
-				"/system/bin",
-				"com.android.commands.am.Am",
-				"start",
-				String.format("%s/%s", package_name, activity_name)
-			};
-
-			String[] environ = new String[] {
-				"PATH=/system/bin:/sbin",
-				"LD_LIBRARY_PATH=/system/lib",
-				"BOOTCLASSPATH=" + System.getProperty("java.boot.class.path"),
-				"CLASSPATH=/system/framework/am.jar"
-			};*/
-			/*
-			Map<String, String> env_map = System.getenv();
-			//env_map.put("CLASSPATH", "/system/framework/am.jar");
-			//Set<String> key_set = env_map.keySet();
-			//Set<String> value_set = env_map.
-			Set<Map.Entry<String, String>> env_set = env_map.entrySet();
-		*/	/*
-			env_set.add(new Map.Entry<String, String>() {
-				@Override
-				public String getKey() {
-					return "CLASSPATH";
-				}
-
-				@Override
-				public String getValue() {
-					return "/system/framework/am.jar";
-				}
-
-				@Override
-				public String setValue(String object) {
-					return null;
-				}
-			});*//*
-			//Map.Entry<String, String>[] env_entries = (Map.Entry<String, String>[])env_set.toArray();
-			Object[] env_entries = env_set.toArray();
-			String[] environ = new String[env_map.size() + 2];
-			for(int i=0; i<environ.length-2; i++) {
-				Map.Entry<String, String> entry = (Map.Entry<String, String>)env_entries[i];
-				environ[i] = String.format("%s=%s", entry.getKey(), entry.getValue());
-				Log.d(entry.getKey(), entry.getValue());
-			}
-			environ[environ.length - 2] = "LD_LIBRARY_PATH=/system/lib";
-			environ[environ.length - 1] = "CLASSPATH=/system/framework/am.jar";
-
-			*/
-			//runtime.exec(args, environ);
-			//runtime.exec(String.format("app_process /system/bin com.android.commands.am.Am start %s/%s", package_name, activity_name), environ, null);
-
-/*
-			Process root_shell = runtime.exec("su");
-			DataOutputStream shell_stdin = new DataOutputStream(root_shell.getOutputStream());
-			DataInputStream shell_stderr = new DataInputStream(root_shell.getErrorStream());
-			//byte[] buffer = new byte[1024];
-			Log.i("shell_stderr available", String.valueOf(shell_stderr.available()));
-			//Toast.makeText(this, shell_stderr.readUTF(), Toast.LENGTH_SHORT).show();
-			//new String()
-			//BufferedInputStream buffered_shell_stderr = new BufferedInputStream(root_shell.getErrorStream());
-			//buffered_shell_stderr.read(buffer)
-			//java.nio.ByteBuffer.allocate().
-			ByteBuffer buffer = ByteBuffer.allocateDirect(1024);
-			ReadableByteChannel shell_stderr_channel = Channels.newChannel(shell_stderr);
-			Log.i("shell_stderr_channel", shell_stderr_channel.toString());
-			shell_stderr_channel.read(buffer);
-			Log.i("buffer", buffer.toString());
-			shell_stderr.
-*/
-
 			RootShell shell = RootShell.get_instance(this);
 			if(shell == null) return;
 			shell.write_line("export PATH=/system/bin:/sbin");

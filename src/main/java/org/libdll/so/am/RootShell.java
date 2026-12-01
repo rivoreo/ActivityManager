@@ -1,5 +1,5 @@
 /*	Activity Manager for Android
-	Copyright 2015-2025 Rivoreo
+	Copyright 2015-2026 Rivoreo
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -21,7 +21,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
 import android.text.InputType;
-import android.text.method.PasswordTransformationMethod;
 import android.util.Log;
 import android.util.TypedValue;
 import android.widget.EditText;
@@ -30,21 +29,15 @@ import android.widget.TextView;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.channels.Channels;
-import java.nio.channels.ReadableByteChannel;
-import java.nio.charset.Charset;
-
-class DialogResultHandler extends Handler {
-	@Override
-	public void handleMessage(Message msg) {
-		throw new RuntimeException();
-		//switch(msg.what
-		//Looper.getMainLooper().quit();
-	}
-}
 
 public class RootShell {
+	static class DialogResultHandler extends Handler {
+		@Override
+		public void handleMessage(Message msg) {
+			throw new RuntimeException();
+		}
+	}
+
 	private RootShell() throws IOException, InterruptedException {
 		process = Runtime.getRuntime().exec("su");
 		shell_stdin = process.getOutputStream();
@@ -52,7 +45,7 @@ public class RootShell {
 		shell_stderr = process.getErrorStream();
 		for(int i=0; i<100; i++) try {
 			Thread.sleep(10);
-			Log.i("shell_stdout available", String.valueOf(shell_stdout.available()));
+			//Log.d("shell_stdout available", String.valueOf(shell_stdout.available()));
 			if(shell_stdout.available() > 0) break;
 		} catch(InterruptedException e) {
 			e.printStackTrace();
@@ -77,26 +70,10 @@ public class RootShell {
 		}
 		if(shell_stdout.read(buffer) < 1) return;
 		String result = new String(buffer);
-		//Log.i("result", result.substring(0, 9));
 		//int count = 0;
 		if(result.substring(0, 9).equals("Password:")) {
-			Log.w("RootShell", "su is require a password");
-/*
-			final android.os.Handler handler = new Handler() {
-				@Override
-				public void handleMessage(Message msg) {
-					//throw new RuntimeException();
-
-					Looper.getMainLooper().quit();
-				}
-			};
-*/
+			Log.i("RootShell", "su is asking for a password");
 			final DialogResultHandler handler = new DialogResultHandler();
-			//final StringBuffer pw = new StringBuffer();
-			//final Boolean ok = new Boolean();
-			//final Boolean ok = new Boolean(false);
-			//final Boolean ok = Boolean.valueOf(false);
-			//View text_entry = LayoutInflater.from(context).inflate()
 			TextView text_view = new TextView(context);
 			text_view.setText(R.string.password_for_root);
 			text_view.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
@@ -148,18 +125,12 @@ public class RootShell {
 			dialog_builder.setNegativeButton(R.string.action_cancel, on_cancel_click_listener);
 			dialog_builder.setOnCancelListener(on_cancel_listener);
 			dialog_builder.create().show();
-			//Intent intent = new Intent(null, PasswordActivity.class);
-			//intent.setClass();
-			//context.startActivity();
 			try {
 				Looper.loop();
 			} catch(RuntimeException e) {
 				e.printStackTrace();
 			}
-			//Log.i("RootShell", password);
-			//Toast.makeText(context, "No password?", Toast.LENGTH_SHORT).show();
 			if(password == null) {
-				//Log.i("RootShell", "give up on password");
 				terminate();
 				instance = null;
 				//return;
@@ -174,7 +145,7 @@ public class RootShell {
 
 			for(int i = 0; i < 100; i++) try {
 				Thread.sleep(10);
-				Log.i("shell_stdout available", String.valueOf(shell_stderr.available()));
+				Log.d("shell_stdout available", String.valueOf(shell_stderr.available()));
 				if(shell_stderr.available() > 0) break;
 			} catch(InterruptedException e) {
 				e.printStackTrace();
@@ -182,30 +153,14 @@ public class RootShell {
 			if(shell_stderr.available() == 0) return;
 			int s = shell_stderr.read(buffer);
 			if(s < 1) return;
-			Log.i("RootShell", String.format("s = %d", s));
 			result = new String(buffer, 0, s);
-			Log.i("RootShell", result);
+			//Log.d("RootShell", result);
 			//if(s != 23) return;
 			//if(++count > 3) throw new IOException("Authentication failure");
 			if(s == 23 && result.equals("su: incorrect password\n")) {
 				throw new IOException(context.getString(R.string.authentication_failure));
 			}
 		}
-		//} while(result.equals("su: incorrect password\n"));
-
-
-		/*
-		ByteBuffer buffer = ByteBuffer.allocateDirect(1024);
-		ReadableByteChannel shell_stderr_channel = Channels.newChannel(shell_stdout);
-		Log.i("shell_stderr_channel", shell_stderr_channel.toString());
-		shell_stderr_channel.read(buffer);
-		Log.i("buffer", buffer.toString());
-		*/
-		/*
-		while(true) Log.i("shell_stderr available", String.valueOf(shell_stderr.available()));
-		int c = shell_stdout.read();
-		Log.i("First char", String.valueOf((char)c));
-		*/
 	}
 
 	private static RootShell instance;
@@ -253,7 +208,6 @@ public class RootShell {
 	}
 
 	public void write_line(String line) throws IOException {
-		Log.d("method", String.format("org.libdll.so.am.RootShell::write_line(String<%s>)", line));
 		//shell_stdin.writeBytes(line);
 		shell_stdin.write(line.getBytes());	// Using default charset UTF-8
 		shell_stdin.write('\n');

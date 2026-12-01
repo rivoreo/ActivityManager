@@ -32,8 +32,6 @@ import java.util.Comparator;
 import java.util.List;
 
 public class PackageListActivity extends ListActivity implements Reloadable {
-	//private List<PackageInfo> package_list_info_list = new ArrayList<>();
-
 	private final static Comparator<PackageInfo> package_name_comparator = new Comparator<PackageInfo>() {
 		private int compare(String a, String b) {
 			int len1 = a.length();
@@ -62,7 +60,6 @@ public class PackageListActivity extends ListActivity implements Reloadable {
 
 		public PackageListAdapter(Context context) {
 			//super(context, R.layout.package_list_item);
-			//Log.i("method", "PackageListActivity.PackageListAdapter::<init>(Context)");
 			this.context = context;
 			package_list = context.getPackageManager().getInstalledPackages(0);
 			Collections.sort(package_list, package_name_comparator);
@@ -131,36 +128,7 @@ public class PackageListActivity extends ListActivity implements Reloadable {
 		super.onCreate(savedInstanceState);
 		//setContentView(R.layout.activity_package_list);
 		load_packages();
-		//Log.i("ActionBar", getActionBar() == null ? "N" : "Y");
 	}
-
-/*
-	@Override
-	public boolean onCreateOptionsMenu(Menu menu) {
-		// Inflate the menu; this adds items to the action bar if it is present.
-		getMenuInflater().inflate(R.menu.menu_package_list, menu);
-		getMenuInflater().inflate(R.menu.menu_main, menu);
-		SearchView search_view = (SearchView)menu.findItem(R.id.action_search).getActionView();
-		search_view.setOnQueryTextListener(this);
-		return true;
-	}
-
-	@Override
-	public boolean onOptionsItemSelected(MenuItem item) {
-		// Handle action bar item clicks here. The action bar will
-		// automatically handle clicks on the Home/Up button, so long
-		// as you specify a parent activity in AndroidManifest.xml.
-		int id = item.getItemId();
-		Log.i("onOptionsItemSel: id", String.valueOf(id));
-
-		//noinspection SimplifiableIfStatement
-		if(id == R.id.action_settings) {
-			return true;
-		}
-
-		return super.onOptionsItemSelected(item);
-	}
-*/
 
 	@Override
 	protected void onListItemClick(ListView l, View v, int pos, long id) {
@@ -173,18 +141,6 @@ public class PackageListActivity extends ListActivity implements Reloadable {
 		intent.setClass(this, ActivityListActivity.class);
 		startActivity(intent);
 	}
-
-/*
-	public boolean onQueryTextSubmit(String query) {
-		Toast.makeText(this, "Searching for: " + query + "...", Toast.LENGTH_SHORT).show();
-		return true;
-	}
-
-	public boolean onQueryTextChange(String new_text) {
-		Toast.makeText(this, "Net text: " + new_text, Toast.LENGTH_SHORT).show();
-		return true;
-	}
-*/
 
 	public void reload() {
 		load_packages();

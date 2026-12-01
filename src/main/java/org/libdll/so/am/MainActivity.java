@@ -30,9 +30,6 @@ public class MainActivity extends TabActivity implements SearchView.OnQueryTextL
 		super.onCreate(savedInstanceState);
 		getWindow().requestFeature(Window.FEATURE_ACTION_BAR);
 		TabHost tabhost = getTabHost();
-		//TabHost tabhost = (TabHost)findViewById(R.id.tabhost);
-		//tabhost.setup();
-
 		tabhost.addTab(tabhost.newTabSpec("all").setIndicator("All").setContent(new Intent(this, PackageListActivity.class)));
 		tabhost.addTab(tabhost.newTabSpec("running").setIndicator("Running").setContent(new Intent(this, RunningActivityListActivity.class)));
 	}
@@ -58,7 +55,6 @@ public class MainActivity extends TabActivity implements SearchView.OnQueryTextL
 		// as you specify a parent activity in AndroidManifest.xml.
 		int id = item.getItemId();
 
-		//noinspection SimplifiableIfStatement
 		switch(id) {
 			case R.id.action_about:
 				show_about();
@@ -89,7 +85,6 @@ public class MainActivity extends TabActivity implements SearchView.OnQueryTextL
 				search_all_activities(query);
 				return true;
 			case 1:
-				//Toast.makeText(this, "Not implemented", Toast.LENGTH_SHORT).show();
 				search_running_activities(query);
 				return false;
 		}
